@@ -27,7 +27,7 @@ def login():
         usuario = request.form["usuario"]
         password = request.form["password"]
 
-        conn = sqlite3.connect("malatesta.db")
+        conn = sqlite3.connect(DATABASE)
         cursor = conn.cursor()
 
         cursor.execute("""
@@ -65,7 +65,24 @@ def conectar():
 def crear_db():
 
     conn = conectar()
-    cursor = conn.cursor()
+cursor = conn.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS usuarios (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario TEXT,
+    password TEXT,
+    rol TEXT
+)
+""")
+
+cursor.execute("""
+INSERT INTO usuarios (usuario,password,rol)
+VALUES ('admin','1234','admin')
+""")
+
+conn.commit()
+conn.close()
 
     # REMITOS
 
