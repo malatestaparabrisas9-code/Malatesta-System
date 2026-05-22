@@ -1,0 +1,6 @@
+Instrucciones 
+python app.py
+python crear_db.py
+python crear_usuario.py
+http://127.0.0.1:5000
+https://malatesta-system.onrender.com
